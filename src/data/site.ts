@@ -1,7 +1,5 @@
 // =========================================================================
-// SITE CONTENT — verbatim from Anvit's original site. Do not paraphrase.
-// Added fields (index no., category, pulled metrics) are FRAMING only —
-// every figure below appears verbatim in Anvit's own descriptions.
+// SITE CONTENT — verbatim from Anvit's resume.
 // =========================================================================
 
 export type Point = string | { lead: string; text: string };
@@ -19,19 +17,18 @@ export const profile = {
   photo: '/photo.png',
   bio: [
     'I enjoy building intelligent systems that solve real-world problems. My journey into technology started with a deep curiosity for computer science, which led me to pursue a Bachelor of Technology at Vellore Institute of Technology, Bhopal.',
-    "Fast-forward to today, and I've had the privilege of working as an AI Intern at Jio Platforms Limited, where I constructed autonomous agents and RAG pipelines using LangChain and LLAMA 3. I also serve as a Research Assistant evaluating neural architectures for autonomous driving, and a Technical Assistant spearheading technical development for university-wide Linux courses.",
-    'My main focus these days is engineering robust AI/ML pipelines and developing multi-agent orchestration systems. I thrive at the intersection of full-stack development and advanced machine learning.',
+    "Fast-forward to today, and I've had the privilege of working as a Databricks Intern at Jio Platforms Limited, where I built a churn prediction pipeline and a data reconciliation engine. I also served as an AI Intern at JPL and a Research Assistant on autonomous driving.",
+    'My main focus these days is data engineering, ML pipelines, and LLM-based agentic systems. I thrive at the intersection of data and applied machine learning.',
   ],
 };
 
-// Figures surfaced from Anvit's verbatim experience/work text — index flavour.
 export const stats: Metric[] = [
-  { k: '4,200+', v: 'students served · university Linux course' },
-  { k: '~100M', v: 'vehicle records processed · Vahan data' },
-  { k: '2×', v: 'AI internships @ Jio Platforms' },
-  { k: '40%', v: 'trajectory prediction error reduced' },
+  { k: '5,900+', v: 'students enrolled · university Linux course' },
+  { k: '34M+', v: 'vehicle records processed · Vahan data' },
+  { k: '2×', v: 'internships @ Jio Platforms' },
+  { k: '0.90', v: 'ROC-AUC · churn prediction model' },
   { k: '500+', v: 'documents in a production RAG pipeline' },
-  { k: '8', v: 'super-resolution architectures benchmarked' },
+  { k: '2,300+', v: 'tables validated daily · reconciliation engine' },
 ];
 
 export const socials = [
@@ -65,51 +62,47 @@ export const experience: Job[] = [
     company: 'Jio Platforms Limited (JPL)',
     location: 'Navi Mumbai, IN',
     title: 'Databricks Intern',
-    range: 'June 2026 - Present',
+    range: 'Jun 2026 - Present',
     url: 'https://www.jio.com',
     points: [
-      'Architected an <strong>automated data reconciliation engine</strong> performing daily cross-system validation of <strong>2,300+ tables</strong> across 14 business domains, migrating from SAP HANA/Oracle into Databricks Lakehouse – automatically flagging missing or out-of-sync tables for remediation.',
-      'Engineered a real-time <strong>AI/BI job monitoring dashboard</strong> tracking <strong>1,100+ Databricks jobs</strong> and <strong>760K+ monthly runs</strong>, using SQL date-spine analysis and Quartz cron parsing to surface an <strong>8.2% hidden schedule deviation</strong> masked by a false 99.9% on-time metric.',
-      'Automated enterprise-scale data auditing – replacing manual cross-team audits and ad-hoc SQL querying with <strong>self-serve analytics</strong> that cut job-investigation time by an <strong>estimated ~80%</strong> and reconciliation effort by an estimated <strong>40+ person-hours per week</strong>.',
+      'Building a churn prediction pipeline on Databricks — cleaned <strong>2.07M raw records</strong> down to <strong>1.17M eligible users</strong>, compared <strong>6+ churn-labeling methods</strong> with statistical tests, built <strong>19 trend features</strong>, and selected the final <strong>49</strong> via a 4-stage funnel.',
+      'Benchmarking Lasso, Decision Tree, Random Forest, LightGBM, and XGBoost models with separate feature and label time windows to prevent leakage; currently at <strong>0.90 ROC-AUC</strong> and capturing <strong>65% of churners in the top 10%</strong> of users by risk score.',
+      'Built a PySpark/Spark SQL reconciliation engine validating <strong>2,300+ tables</strong> across 14 business domains daily during a migration from SAP HANA and Oracle to Databricks, flagging missing or out-of-sync tables.',
+      'Created an AI/BI dashboard tracking <strong>1,100+ jobs</strong> and <strong>760K+ monthly runs</strong>; used Quartz cron parsing and SQL date-spine analysis to surface an <strong>8.2% schedule deviation</strong> hidden behind a 99.9% on-time metric.',
     ],
   },
   {
-    company: 'Official University E-Learning Portal (Vityarthi)',
+    company: 'VITyarthi (Official University E-Learning Portal)',
     location: 'Bhopal, IN',
     title: 'Technical Assistant Intern',
-    range: 'Sept 2025 - Jan 2026',
-    url: '#',
+    range: 'Sep 2025 - Jan 2026',
+    url: 'https://www.vityarthi.com/detail/open-source-software-85',
     points: [
-      'Single-handedly architected and developed the university-wide <strong>Linux System Administration course</strong> (CSE0002) from scratch, serving <strong>4,200+ enrolled students</strong> in its inaugural semester.',
-      'Authored the complete end-to-end course curriculum, comprehensive lecture scripts, and syllabus, delivering <strong>over 90 Bash and Shell automation modules</strong> replicating real-world system administration workflows.',
-      'Produced and recorded <strong>100% of the technical screen demonstrations</strong>, capturing real-time execution of advanced Linux commands across an <strong>8.5-hour curriculum</strong> spanning <strong>21 lectures and 5 sections</strong>.',
-      'Achieved the <strong>highest rating and viewership</strong> on the entire university e-learning portal, securing an exceptional <strong>4.7/5.0 rating across 718 student reviews</strong>.',
-    ],
-  },
-  {
-    company: 'Vellore Institute of Technology',
-    location: 'Bhopal, IN',
-    title: 'Research Assistant',
-    range: 'Jan 2025 - Present',
-    url: 'https://vitbhopal.ac.in',
-    points: [
-      { lead: 'Research Focus 4: Causal Evaluation of EV Subsidies:', text: 'Evaluated the Maharashtra EV Policy 2025 via a macro-panel (N=16, T=54). Engineered an <strong>out-of-core DuckDB/Polars ETL pipeline</strong> and implemented <strong>Synthetic Difference-in-Differences (SDiD)</strong> to isolate a statistically null short-run demand signal.' },
-      { lead: 'Research Focus 3: Rondônia Fishbone Harmonizer:', text: 'Upscaled historical 30m Landsat imagery to 10m Sentinel-2 resolution to monitor Amazon deforestation. Built a <strong>PySTAC ETL pipeline</strong> and benchmarked <strong>7 PyTorch architectures</strong> (EDSR, SwinIR, ESRGAN) for super-resolution.' },
-      { lead: 'Research Focus 2: ADAS & Neural Networks:', text: 'Co-authored a technical review mapping the shift to Deep Learning in autonomous driving. Quantified a <strong>40% drop in trajectory prediction error</strong> (Kalman Filters to LSTM/GNNs) and proposed <strong>Neuro-Symbolic AI</strong> integrations for ISO 26262 compliance.' },
-      { lead: 'Research Focus 1: AV Perception & Integration:', text: 'Co-authored a published review on autonomous vehicle perception. Benchmarked classical filters vs. <strong>deep learning for LiDAR/vision fusion</strong>, and analyzed SLAM HD mapping & GAN dehazing for adverse weather.' },
+      '<strong>Single-handedly</strong> built the <strong>university-wide</strong> CSE0002 Linux System Administration course on VIT\'s official e-learning portal, writing every lecture and recording every coding walkthrough — grown to <strong>5,900+ enrollments</strong>.',
+      'Wrote <strong>90+ Bash scripts</strong> replicating real-world system administration workflows, providing the core hands-on demonstrations for the course.',
+      'Earned a <strong>4.7/5 rating from 741 reviews</strong>, making it the <strong>highest-rated course</strong> on the portal.',
     ],
   },
   {
     company: 'Jio Platforms Limited (JPL)',
     location: 'Navi Mumbai, IN',
     title: 'AI Intern',
-    range: 'May 2025 - June 2025',
+    range: 'May 2025 - Jun 2025',
     url: 'https://www.jio.com',
     points: [
-      'Architected a <strong>LangGraph-based multi-agent "Telecom Optimizer"</strong> orchestrating complex marketing and customer workflows, utilizing <strong>LLaMA 3</strong> for dynamic content generation and automated supervisor-review reflection loops.',
-      'Constructed advanced <strong>RAG pipelines over 500+ internal documents</strong>, enabling the agentic system to instantly retrieve and synthesize highly accurate responses from dense enterprise knowledge bases.',
-      'Engineered a <strong>Text-to-SQL capability</strong> utilizing dynamic SQL generation, empowering internal teams to query operational databases in natural language and eliminating <strong>hours of manual reporting overhead</strong>.',
-      'Integrated <strong>MLflow for comprehensive observability</strong> and autologging, successfully automating <strong>90% of complaint routing</strong> and reducing overall operational latency by <strong>20%</strong>.',
+      'Prototyped Telecom Optimizer, a <strong>LangGraph</strong> multi-agent network support assistant powered by <strong>Llama 3</strong> that diagnoses network issues reported by customers, checks expected restoration time, and replies in natural language.',
+      'Added context-aware RAG over <strong>500+ internal documents</strong>, storing chunked embeddings in <strong>Chroma</strong> and running <strong>Llama 3</strong> via <strong>Ollama</strong> with conversation memory; integrated <strong>LangChain Text-to-SQL</strong> to query outage and restoration data in <strong>MySQL</strong>.',
+    ],
+  },
+  {
+    company: 'Vellore Institute of Technology',
+    location: 'Bhopal, IN',
+    title: 'Research Assistant',
+    range: 'Nov 2024 - Apr 2025',
+    url: 'https://vitbhopal.ac.in',
+    points: [
+      'Co-authored a <strong>published research paper</strong> reviewing <strong>35 peer-reviewed papers</strong> on the evolution of neural networks in autonomous driving and advanced driver-assistance systems (ADAS).',
+      'Contributed to a faculty-led study on Amazon deforestation in Rondônia, Brazil, comparing 30m Landsat with 10m Sentinel-2 satellite imagery, where narrow logging roads invisible at Landsat\'s resolution become detectable.',
     ],
   },
 ];
@@ -124,9 +117,9 @@ export const publications = [
     volume: 'Vol 1 - Issue 3',
     url: 'https://www.airo.co.in/view-publication/2356',
     points: [
-      'Investigated the multifaceted challenges of autonomous driving, focusing on sensor fusion, object detection, and localization to enhance operational reliability and safety.',
-      'Evaluated critical technologies including depth estimation, dynamic object tracking, and semantic segmentation to construct a cohesive environmental model for self-directed vehicles.',
-      'Addressed the ethical implications and privacy concerns related to data collection while formulating a technical roadmap for overcoming adverse environmental conditions in perception systems.',
+      'Reviewed 35 peer-reviewed papers on the evolution of neural networks in autonomous driving and ADAS systems.',
+      'Covered sensor fusion, object detection, and localization challenges, as well as depth estimation, dynamic object tracking, and semantic segmentation.',
+      'Addressed ethical implications and privacy concerns related to data collection, and outlined a technical roadmap for handling adverse environmental conditions.',
     ],
   },
 ];
@@ -151,27 +144,51 @@ export type Work = {
 export const works: Work[] = [
   {
     no: '01',
-    year: '2024',
-    title: 'Tastelytics',
-    kind: 'Full-Stack · Serverless Cloud',
-    blurb: 'A serverless music-analytics platform with a Windows 95 / Frutiger Aero interface and a virtual CD-burner playlist builder.',
-    tech: ['React', 'Vite', 'Python', 'AWS CloudFront', 'Spotify API', 'GitHub Actions'],
-    github: 'https://github.com/anvitvermaa/Tastelytics',
+    year: '2025',
+    title: 'Network Intrusion Detection & Attack Forecasting',
+    kind: 'Data Engineering · ML',
+    blurb: "A real-time system that flags network anomalies, classifies the attack type, and forecasts the attacker's next step using Kafka and XGBoost.",
+    tech: ['Python', 'Apache Kafka', 'Docker', 'scikit-learn', 'XGBoost'],
+    github: 'https://github.com/anvitvermaa/Network-Intrusion-Forecasting',
     external: null,
-    cover: '/works/tastelytics.png',
+    cover: null,
+    art: 'graph',
     meta: [
-      { k: 'Auth', v: 'Spotify PKCE OAuth 2.0' },
-      { k: 'Delivery', v: 'Global low-latency · AWS CloudFront' },
-      { k: 'Pipeline', v: 'GitHub Actions CI/CD' },
+      { k: 'Throughput', v: '39K messages/s via Kafka' },
+      { k: 'Audit', v: '11 published papers reviewed' },
+      { k: 'Tool', v: '7-point benchmark audit' },
     ],
     bullets: [
-      'Architected a <strong>serverless music analytics platform</strong> on AWS CloudFront with a Python backend, achieving <strong>global low-latency delivery</strong> and zero-downtime deployments via a <strong>GitHub Actions CI/CD</strong> pipeline.',
-      "Integrated <strong>Spotify's PKCE OAuth 2.0 flow</strong> for secure, backend-less authentication and built interactive analytics visualizing top artists, tracks, and algorithmic recommendations across multiple time ranges.",
-      'Engineered a custom <strong>Windows 95 / Frutiger Aero</strong> design system using Tailwind CSS, featuring a virtual CD Burner playlist builder, state-machine-driven Easter eggs, and retro pixel-art micro-interactions.',
+      "Streamed network traffic through <strong>Kafka at 39K messages/s</strong> into a real-time system that flags anomalies, classifies the attack, and forecasts the attacker's next step — labeling unfamiliar attacks as unknown instead of forcing a guess.",
+      'Audited <strong>11 published papers</strong> claiming 90–99% accuracy at forecasting next steps and found their benchmark is fully scripted: only 11 of 22,968 steps are real stage changes, so <strong>a one-line rule matches their models</strong>.',
+      "Built a 7-point audit tool that detects hidden per-class failures, false alerts per hour, and data leakage; applied it to the project's own detector and documented its <strong>near-random performance</strong> on an independent network.",
     ],
   },
   {
     no: '02',
+    year: '2025',
+    title: 'Causal Evaluation of Maharashtra EV Policy',
+    kind: 'Causal Inference · Data Engineering',
+    blurb: "A causal study of Maharashtra's 2025 EV policy across 34M+ vehicle registrations from 16 Indian states.",
+    tech: ['Python', 'pandas', 'Polars', 'statsmodels', 'Causal Inference'],
+    github: 'https://github.com/anvitvermaa/Causal-Evaluation-of-EV',
+    external: null,
+    cover: null,
+    art: 'sdid',
+    meta: [
+      { k: 'Panel', v: 'N=16 states · 80 CSV files' },
+      { k: 'Scale', v: '34M+ registrations' },
+      { k: 'Estimator', v: 'Synthetic DiD' },
+    ],
+    intro: { lead: 'Project Context:', text: "A causal evaluation of the Maharashtra EV Subsidy Policy 2025 across a panel of top vehicle-registering Indian states, processing 34M+ government records." },
+    bullets: [
+      { lead: 'Data Processing:', text: 'Processed <strong>34M+ vehicle registration records</strong> from 80 government CSV files across 16 Indian states through a multi-stage Python cleaning pipeline, catching hybrids misclassified as EVs.' },
+      { lead: 'Causal Analysis:', text: "Applied <strong>Synthetic Difference-in-Differences</strong> to compare Maharashtra's EV adoption against a counterfactual baseline built from other states, finding <strong>no measurable short-run effect</strong> of +0.035 pp." },
+      { lead: 'Validation:', text: 'Validated with 2 model variations and a national event study, ruling out border spillovers and FAME-II demand shifts.' },
+    ],
+  },
+  {
+    no: '03',
     year: '2024',
     title: 'GitHub Repo Analyst AI',
     kind: 'Agentic AI · RAG',
@@ -186,48 +203,27 @@ export const works: Work[] = [
       { k: 'Audit', v: '3-stage SAST & deps' },
     ],
     paragraph:
-      'Architected an autonomous <strong>LangGraph orchestration layer</strong> with <strong>LLaMA 3 agents</strong> and a <strong>ChromaDB RAG pipeline</strong>, enabling conversational codebase analysis, repository discovery, and automated README generation. Engineered an interactive React frontend with a flawless Windows XP-themed desktop experience, completely automating complex <strong>three-stage security audits (SAST & dependencies)</strong> directly within the OS simulation.',
-  },
-  {
-    no: '03',
-    year: '2025',
-    title: 'Rondônia Fishbone Harmonizer',
-    kind: 'Computer Vision · Super-Resolution',
-    blurb: 'A PyTorch super-resolution pipeline upscaling 30m satellite imagery to 10m to track Amazon deforestation.',
-    tech: ['Python', 'PyTorch (GANs & Transformers)', 'GDAL', 'Sentinel-2', 'skimage'],
-    github: 'https://github.com/anvitvermaa/rondonia-fishbone-harmonizer',
-    external: null,
-    cover: '/works/fishbone.png',
-    meta: [
-      { k: 'Upscale', v: '30m → 10m imagery' },
-      { k: 'Benchmark', v: '8 SR architectures' },
-      { k: 'Metrics', v: 'PSNR · SSIM · SAM · LPIPS' },
-    ],
-    paragraph:
-      'Pioneered a <strong>VRAM-optimized PyTorch pipeline</strong> and a proprietary "Smart Scaling" algorithm to upscale <strong>30m Landsat to 10m Sentinel-2 imagery</strong>, strictly preserving 16-bit TOA multispectral integrity of the Rondônia fishbone deforestation pattern. Executed a definitive benchmarking study of <strong>8 Super-Resolution architectures</strong> (SRGAN, SwinIR, HAT) using a rigorous perception-distortion matrix (PSNR, SSIM, SAM, LPIPS) to quantify sub-hectare logging road hallucination.',
+      'Built a <strong>LangGraph orchestration layer</strong> with <strong>LLaMA 3 agents</strong> and a <strong>ChromaDB RAG pipeline</strong>, enabling conversational codebase analysis, repository discovery, and automated README generation. Wrapped it in a React frontend with a Windows XP-themed desktop that runs <strong>three-stage security audits (SAST & dependencies)</strong> inside the OS simulation.',
   },
   {
     no: '04',
-    year: '2025',
-    title: 'Causal Evaluation of Maharashtra EV Policy',
-    kind: 'Causal Inference · Data Engineering',
-    blurb: 'A quasi-experimental causal study of Maharashtra’s 2025 EV policy across nearly 34M vehicle registrations.',
-    tech: ['Python', 'Polars', 'SDiD', 'AJAX', 'Causal Inference'],
-    github: null,
+    year: '2024',
+    title: 'Tastelytics',
+    kind: 'Full-Stack · Serverless Cloud',
+    blurb: 'A serverless music-analytics platform with a Windows 95 / Frutiger Aero interface and a virtual CD-burner playlist builder.',
+    tech: ['React', 'Vite', 'Python', 'AWS CloudFront', 'Spotify API', 'GitHub Actions'],
+    github: 'https://github.com/anvitvermaa/Tastelytics',
     external: null,
-    cover: null,
-    art: 'sdid',
+    cover: '/works/tastelytics.png',
     meta: [
-      { k: 'Panel', v: 'N=16 · T=54 months' },
-      { k: 'Scale', v: '~34M registrations' },
-      { k: 'Estimator', v: 'SDiD + L2 Ridge' },
+      { k: 'Auth', v: 'Spotify PKCE OAuth 2.0' },
+      { k: 'Delivery', v: 'Global low-latency · AWS CloudFront' },
+      { k: 'Pipeline', v: 'GitHub Actions CI/CD' },
     ],
-    intro: { lead: 'Project Context:', text: 'A rigorous quasi-experimental causal evaluation of the Maharashtra EV Subsidy Policy 2025 across a balanced macro-state panel of top vehicle-registering Indian states (N=16, T=54 months).' },
     bullets: [
-      { lead: 'Isolated True Policy Impact:', text: 'Mathematically demonstrated a <strong>statistically null short-run demand signal</strong> (ATT = +0.0347 pp, p>0.05) for the Maharashtra EV subsidy by rigorously correcting the outcome variable to isolate Battery Electric Vehicles (BEVs), eliminating confounding from a simultaneous national surge in Strong Hybrids.' },
-      { lead: 'High-Performance Data Engineering:', text: 'Engineered an out-of-core ETL pipeline utilizing a Python AJAX scraper, <strong>DuckDB for in-memory SQL normalization</strong>, and Polars to lazily ingest, transform, and evaluate <strong>nearly 34 million</strong> API-sourced vehicle registrations across <strong>54 months</strong> of macroscopic Vahan data.' },
-      { lead: 'Advanced Causal Architecture:', text: 'Pioneered a rigorous dual-specification causal architecture utilizing the <strong>Synthetic Difference-in-Differences (SDiD)</strong> estimator with L2 Ridge Regularization to construct unconfounded baseline counterfactuals.' },
-      { lead: 'Mathematical Robustness:', text: 'Designed advanced spatial robustness checks ("Donut Hole" specifications) and placebo bootstrap permutation tests to <strong>mathematically validate SUTVA compliance</strong> against cross-border arbitrage spillovers.' },
+      'Built a <strong>serverless music analytics platform</strong> on AWS CloudFront with a Python backend, with zero-downtime deployments via a <strong>GitHub Actions CI/CD</strong> pipeline.',
+      "Used <strong>Spotify's PKCE OAuth 2.0 flow</strong> for secure, backend-less authentication and built interactive analytics showing top artists, tracks, and algorithmic recommendations across multiple time ranges.",
+      'Designed a custom <strong>Windows 95 / Frutiger Aero</strong> UI with a virtual CD Burner playlist builder and retro pixel-art micro-interactions.',
     ],
   },
   {
@@ -235,21 +231,20 @@ export const works: Work[] = [
     year: '2025',
     title: 'Multi-Agent Telecom Optimizer',
     kind: 'Agentic AI · Orchestration',
-    blurb: 'A multi-agent LangGraph system that generates and self-reviews marketing content with reflection loops.',
-    tech: ['LangGraph', 'LLaMA 3', 'MLflow', 'Databricks', 'ChromaDB'],
+    blurb: 'A LangGraph multi-agent network support assistant that diagnoses issues and replies in natural language using Llama 3 and RAG.',
+    tech: ['LangGraph', 'LLaMA 3', 'ChromaDB', 'Ollama', 'LangChain'],
     github: 'https://github.com/anvitvermaa/Multi-Agent-Telecom-Optimizer',
     external: null,
     cover: null,
     art: 'graph',
     meta: [
-      { k: 'Control', v: 'LangGraph reflection loops' },
-      { k: 'Models', v: 'LLaMA 3 · creative + supervisor' },
-      { k: 'Tracking', v: 'MLflow autologging' },
+      { k: 'Control', v: 'LangGraph multi-agent' },
+      { k: 'Models', v: 'Llama 3 via Ollama' },
+      { k: 'Retrieval', v: 'RAG over 500+ docs' },
     ],
     bullets: [
-      { lead: 'Stateful Orchestration:', text: 'Orchestrated complex marketing workflows using <strong>LangGraph</strong> with dynamic branching, reflection, and supervisor-review loops for auto-regeneration based on quality thresholds.' },
-      { lead: 'Creative & Supervisor LLMs:', text: 'Deployed <strong>LLaMA 3</strong> for generating marketing messages and reviewing tone/clarity, utilizing scoring systems to drive iterative content refinement.' },
-      { lead: 'Observability & Data:', text: 'Integrated <strong>MLflow for autologging</strong> prompts and retrieval metrics, while tying <strong>MySQL customer features</strong> (churn risk, usage) to high-quality content generation.' },
+      { lead: 'Agent Architecture:', text: 'Built a <strong>LangGraph</strong> multi-agent network support assistant powered by <strong>Llama 3</strong> that diagnoses customer-reported network issues, checks expected restoration time, and replies in natural language.' },
+      { lead: 'RAG & SQL:', text: 'Added context-aware RAG over <strong>500+ internal documents</strong> stored in <strong>Chroma</strong>, running Llama 3 via <strong>Ollama</strong> with conversation memory; integrated <strong>Text-to-SQL</strong> to query outage data in <strong>MySQL</strong>.' },
     ],
   },
 ];
@@ -265,10 +260,11 @@ export const education = {
 };
 
 export const skills = [
-  { title: 'Languages', items: ['C++', 'Python', 'Java', 'JavaScript', 'SQL', 'Bash/Shell'] },
-  { title: 'AI & Machine Learning', items: ['SR-GANs', 'LLaMA 3', 'Multi-Agent Orchestration', 'RAG Pipelines', 'Transformers', 'Computer Vision'] },
-  { title: 'Frameworks & Libraries', items: ['PyTorch', 'TensorFlow', 'LangChain', 'React', 'Node.js', 'Pandas', 'NumPy', 'Scikit-learn'] },
-  { title: 'Cloud & Tools', items: ['AWS Lambda', 'AWS S3', 'DynamoDB', 'API Gateway', 'Cognito', 'CodePipeline', 'Docker', 'Git', 'CI/CD', 'Postman'] },
+  { title: 'Languages', items: ['Python', 'SQL', 'Bash'] },
+  { title: 'Data Engineering', items: ['PySpark', 'Spark SQL', 'Databricks', 'Delta Lake', 'Apache Kafka', 'pandas', 'Polars', 'NumPy', 'MLflow'] },
+  { title: 'Machine Learning', items: ['scikit-learn', 'XGBoost', 'LightGBM', 'SHAP', 'statsmodels', 'SciPy', 'Matplotlib'] },
+  { title: 'LLMs & GenAI', items: ['LangGraph', 'LangChain', 'LangSmith', 'RAG', 'Text-to-SQL', 'Chroma', 'Ollama', 'Llama 3'] },
+  { title: 'Cloud & Tools', items: ['AWS Lambda', 'DynamoDB', 'Docker', 'Git', 'Linux'] },
 ];
 
 export const contact = {
