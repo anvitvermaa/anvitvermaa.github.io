@@ -1,6 +1,7 @@
 ---
 import SDiD from './art/SDiD.astro';
 import AgentGraph from './art/AgentGraph.astro';
+import IntrusionDiagram from './art/IntrusionDiagram.astro';
 const { w, no, i, order } = Astro.props;
 ---
 <article class="ibox wk" data-reveal style={`--o:${order}`}>
@@ -8,6 +9,8 @@ const { w, no, i, order } = Astro.props;
   <button class="wk__plate duo" data-open={i} aria-label={`Open ${w.title}`}>
     {w.cover ? (
       <div class="wk__img" data-img><img data-img-inner src={w.cover} alt={w.title} loading="lazy" width="1200" height="750" /></div>
+    ) : w.art === 'intrusion' ? (
+      <div class="wk__art"><IntrusionDiagram interactive={false} /></div>
     ) : w.art === 'sdid' ? (
       <div class="wk__art"><SDiD /></div>
     ) : w.art === 'graph' ? (

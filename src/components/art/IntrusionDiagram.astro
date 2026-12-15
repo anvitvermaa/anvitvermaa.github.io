@@ -1,0 +1,566 @@
+---
+interface Props {
+  interactive?: boolean;
+}
+const { interactive = false } = Astro.props;
+const markerId = interactive ? 'idiag-ar-full' : 'idiag-ar-card';
+---
+<div class:list={['idiag', { 'idiag--compact': !interactive }]} data-intrusion-diag data-interactive={interactive ? 'true' : 'false'}>
+  {interactive ? (
+    <div class="diag-bar">
+      <button type="button" data-role="pp" aria-pressed="false">Pause</button>
+      <button type="button" data-role="rs">Reset counts</button>
+      <span>
+        One dot = one flow. &nbsp;<svg width="10" height="10" style="display:inline;vertical-align:middle"><circle cx="5" cy="5" r="5" fill="#A39A8A"/></svg> normal &nbsp;<svg width="10" height="10" style="display:inline;vertical-align:middle"><circle cx="5" cy="5" r="5" fill="#9B2C2C"/></svg> attack &mdash; proportions are the real CIC-IDS2017 Friday results.
+      </span>
+    </div>
+  ) : (
+    <div class="diag-bar diag-bar--compact">
+      <span>
+        One dot = one flow. &nbsp;<svg width="8" height="8" style="display:inline;vertical-align:middle"><circle cx="4" cy="4" r="4" fill="#A39A8A"/></svg> normal &nbsp;<svg width="8" height="8" style="display:inline;vertical-align:middle"><circle cx="4" cy="4" r="4" fill="#9B2C2C"/></svg> attack &mdash; CIC-IDS2017 Friday results
+      </span>
+    </div>
+  )}
+
+  <div class="diag-svg-wrap">
+    <svg viewBox="0 92 1200 418" role="img" aria-label="Animated pipeline: flows travel from traffic source through producer and Kafka into the scoring service, then to the dashboard">
+      <defs>
+        <marker id={markerId} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#1F1D1A"/>
+        </marker>
+      </defs>
+      <!-- dashed scoring-service box -->
+      <rect class="dbox" x="578" y="100" width="604" height="234" rx="4"/>
+      <text class="dboxlab" x="594" y="124">Scoring service, streaming/pipeline_consumer.py</text>
+      <!-- edges -->
+      <path class="dedge" d="M170 210 H203" marker-end={`url(#${markerId})`}/>
+      <path class="dedge" d="M345 210 H378" marker-end={`url(#${markerId})`}/>
+      <path class="dedge" d="M540 210 H598" marker-end={`url(#${markerId})`}/>
+      <path class="dedge" d="M760 210 H798" marker-end={`url(#${markerId})`}/>
+      <path class="dedge" d="M960 210 H998" marker-end={`url(#${markerId})`}/>
+      <!-- drop lines -->
+      <path class="ddrop" d="M680 262 V445"/>
+      <path class="ddrop" d="M820 262 V445"/>
+      <path class="ddrop" d="M940 262 V445"/>
+      <path class="ddrop" d="M1080 262 V445"/>
+      <!-- verdict arrow to dashboard -->
+      <path class="dedge" d="M578 460 H544" marker-end={`url(#${markerId})`}/>
+      <!-- dots layer -->
+      <g data-role="dots"></g>
+      <!-- verdict log bar -->
+      <rect class="dlog" x="578" y="445" width="604" height="30"/>
+      <g data-role="segs"></g>
+      <text class="ds" x="578" y="497">Kafka topic: verdicts</text>
+      <text class="dc" data-role="c_out" x="1182" y="497" text-anchor="end">0 published</text>
+      <!-- drop bucket labels -->
+      <text class="dlab" x="680" y="356">Cleared by</text><text class="dlab" x="680" y="374">detector</text>
+      <text class="dcnt" data-role="n_a" x="680" y="398">0</text><text class="ds" data-role="m_a" x="680" y="420" text-anchor="middle"></text>
+      <text class="dlab" x="820" y="356">Overruled</text><text class="dlab" x="820" y="374">to normal</text>
+      <text class="dcnt" data-role="n_v" x="820" y="398">0</text><text class="ds" data-role="m_v" x="820" y="420" text-anchor="middle"></text>
+      <text class="dlab" x="940" y="356">Escalated</text><text class="dlab" x="940" y="374">as unknown</text>
+      <text class="dcnt" data-role="n_u" x="940" y="398">0</text><text class="ds" data-role="m_u" x="940" y="420" text-anchor="middle"></text>
+      <text class="dlab" x="1080" y="356">Named, with</text><text class="dlab" x="1080" y="374">stage forecast</text>
+      <text class="dcnt" data-role="n_n" x="1080" y="398">0</text><text class="ds" data-role="m_n" x="1080" y="420" text-anchor="middle"></text>
+      <!-- nodes -->
+      <g class="dnode" data-k="src" tabindex={interactive ? '0' : undefined}>
+        <rect x="20" y="158" width="150" height="104" rx="3"/>
+        <text class="dt" x="34" y="192">Traffic</text>
+        <text class="ds" x="34" y="216">CIC-IDS2017</text>
+        <text class="dc" data-role="c_src" x="34" y="242">0 sent</text>
+      </g>
+      <g class="dnode" data-k="prod" tabindex={interactive ? '0' : undefined}>
+        <rect x="205" y="158" width="140" height="104" rx="3"/>
+        <text class="dt" x="219" y="192">Producer</text>
+        <text class="ds" x="219" y="216">producer.py</text>
+        <text class="dc" x="219" y="242">publishes flows</text>
+      </g>
+      <g class="dnode" data-k="kin" tabindex={interactive ? '0' : undefined}>
+        <rect x="380" y="158" width="160" height="104" rx="3"/>
+        <text class="dt" x="394" y="192">Kafka: flows</text>
+        <text class="ds" x="394" y="216">ordered log</text>
+        <text class="dc" data-role="c_off" x="394" y="242">offset 0</text>
+      </g>
+      <g class="dnode" data-k="a" tabindex={interactive ? '0' : undefined}>
+        <rect x="600" y="158" width="160" height="104" rx="3"/>
+        <text class="dt" x="614" y="192">A. Detect</text>
+        <text class="ds" x="614" y="216">Isolation Forest</text>
+        <text class="dc" data-role="c_a" x="614" y="242">0 flagged</text>
+      </g>
+      <g class="dnode" data-k="b" tabindex={interactive ? '0' : undefined}>
+        <rect x="800" y="158" width="160" height="104" rx="3"/>
+        <text class="dt" x="814" y="192">B. Classify</text>
+        <text class="ds" x="814" y="216">XGBoost, abstain</text>
+        <text class="dc" data-role="c_b" x="814" y="242">0 named</text>
+      </g>
+      <g class="dnode" data-k="c" tabindex={interactive ? '0' : undefined}>
+        <rect x="1000" y="158" width="160" height="104" rx="3"/>
+        <text class="dt" x="1014" y="192">C. Forecast</text>
+        <text class="ds" x="1014" y="216">HMM, next stage</text>
+        <text class="dc" data-role="c_c" x="1014" y="242">0 forecasts</text>
+      </g>
+      <g class="dnode" data-k="dash" tabindex={interactive ? '0' : undefined}>
+        <rect x="364" y="425" width="180" height="70" rx="3"/>
+        <text class="dt" x="378" y="455">Dashboard</text>
+        <text class="ds" x="378" y="477">alerts and response</text>
+      </g>
+      {interactive && (
+        <g class="dnode dnode--ghost" data-k="kout" tabindex="0">
+          <rect x="578" y="445" width="604" height="30" fill="transparent" stroke="transparent"/>
+        </g>
+      )}
+      <!-- legend -->
+      <circle cx="34" cy="455" r="6" fill="#A39A8A"/><text class="ds" x="48" y="460">normal flow</text>
+      <circle cx="160" cy="455" r="6" fill="#9B2C2C"/><text class="ds" x="174" y="460">attack flow</text>
+      <text class="ds" x="20" y="490">A red dot in a cleared bin</text><text class="ds" x="20" y="508">is a missed attack.</text>
+    </svg>
+  </div>
+
+  {interactive && (
+    <div class="dpanel" data-role="panel" aria-live="polite">
+      <b>Click any box</b> to see what it does, which file runs it, and what it achieved on unseen Friday traffic.
+    </div>
+  )}
+</div>
+
+<script>
+  const INFO: Record<string, string> = {
+    src: '<b>Friday traffic.</b> The test day of CIC-IDS2017 (corrected): 370,259 flows, 26% of them attacks: DDoS, port scan and botnet. None of these attack labels appears in training. Each flow is one row of 82 features.',
+    prod: '<b>Producer</b> (streaming/producer.py) reads the flows and publishes them to Kafka at a set rate, as a network sensor would — for example 500 flows per second.',
+    kin: '<b>Kafka topic &ldquo;flows&rdquo;.</b> An ordered, durable log. The producer and scorer never wait for each other, and nothing is lost if the scorer is briefly slower. Kafka sustained 39,000 messages per second in our replay test.',
+    a: '<b>A. Detect: Isolation Forest</b>, trained on normal traffic only. It flags flows that look unusual. On Friday it flags 99.2% of attack flows, but also 31.0% of normal flows, so it cannot raise alarms on its own.',
+    b: '<b>B. Classify: XGBoost.</b> Names the attack type of every flagged flow. When its top probability is below 0.999, it answers UNKNOWN_ATTACK and escalates instead of guessing. It removes almost all false alarms (354 of 272,696 normal flows remain), but it also overrules 70.9% of the detector\'s correct port-scan alarms and every botnet alarm.',
+    c: '<b>C. Forecast: hidden Markov model.</b> Maps the attack class to a kill-chain stage and predicts the next one, using a prior that encodes the textbook order. On every public benchmark we tested, this cannot be told apart from the one-line rule &ldquo;advance one stage&rdquo;.',
+    kout: '<b>Kafka topic &ldquo;verdicts&rdquo;.</b> Every flow gets a verdict: cleared as normal, escalated as an unknown attack, or a named attack with a next-stage forecast. streaming/pipeline_consumer.py writes verdicts to streaming/forecasts.jsonl in real time.',
+    dash: '<b>Dashboard.</b> Reads the verdicts and shows alerts, forecasts and a simulated response. streaming/pipeline_consumer.py writes verdicts to streaming/forecasts.jsonl in real time.',
+  };
+
+  function initDiagram(root: HTMLElement) {
+    if (root.dataset.diagInit === '1') return;
+    root.dataset.diagInit = '1';
+
+    const isInteractive = root.dataset.interactive === 'true';
+    const panel = root.querySelector<HTMLElement>('[data-role="panel"]');
+
+    if (isInteractive && panel) {
+      const nodes = root.querySelectorAll<SVGGElement>('.dnode');
+      nodes.forEach((g) => {
+        const show = () => {
+          nodes.forEach((n) => n.classList.remove('on'));
+          g.classList.add('on');
+          const key = g.dataset.k || '';
+          panel.innerHTML = INFO[key] || '';
+        };
+        g.addEventListener('click', show);
+        g.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            show();
+          }
+        });
+      });
+    }
+
+    const segsG = root.querySelector('[data-role="segs"]');
+    if (segsG) {
+      for (let x = 590; x < 1182; x += 12) {
+        const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        l.setAttribute('class', 'dseg');
+        l.setAttribute('x1', String(x));
+        l.setAttribute('x2', String(x));
+        l.setAttribute('y1', '446');
+        l.setAttribute('y2', '474');
+        l.setAttribute('stroke', '#D9D0BE');
+        l.setAttribute('stroke-width', '1');
+        segsG.appendChild(l);
+      }
+    }
+
+    const P_ATTACK = 0.263;
+    const OUT_NORMAL: [string, number][] = [['a', 0.690], ['v', 0.3087], ['u', 0.0010], ['n', 0.0003]];
+    const OUT_ATTACK: [string, number][] = [['a', 0.008], ['v', 0.018], ['u', 0.047], ['n', 0.927]];
+    const S: [number, number] = [95, 210];
+    const PR: [number, number] = [275, 210];
+    const K: [number, number] = [460, 210];
+    const A: [number, number] = [680, 210];
+    const B: [number, number] = [880, 210];
+    const C: [number, number] = [1080, 210];
+    const END: [number, number] = [470, 460];
+    const PATHS: Record<string, [number, number][]> = {
+      a: [S, PR, K, A, [680, 250], [680, 460], END],
+      v: [S, PR, K, A, B, [820, 250], [820, 460], END],
+      u: [S, PR, K, A, B, [940, 250], [940, 460], END],
+      n: [S, PR, K, A, B, C, [1080, 250], [1080, 460], END],
+    };
+    const DROP_INDEX: Record<string, number> = { a: 5, v: 6, u: 6, n: 7 };
+    const counts: Record<string, number> = {
+      sent: 0, off: 0, flag: 0, named: 0, fc: 0, out: 0,
+      a: 0, v: 0, u: 0, n: 0, ma: 0, mv: 0, mu: 0, mn: 0,
+    };
+
+    function pick(table: [string, number][]) {
+      const r = Math.random();
+      let acc = 0;
+      for (const [k, p] of table) {
+        acc += p;
+        if (r < acc) return k;
+      }
+      return table[0][0];
+    }
+
+    function lens(pts: [number, number][]) {
+      const L: number[] = [];
+      for (let i = 1; i < pts.length; i++) {
+        L.push(Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+      }
+      return L;
+    }
+
+    const dotsG = root.querySelector('[data-role="dots"]');
+    type Dot = {
+      el: SVGCircleElement;
+      atk: boolean;
+      out: string;
+      pts: [number, number][];
+      L: number[];
+      seg: number;
+      t: number;
+      done: Record<number, boolean>;
+    };
+    const dots: Dot[] = [];
+
+    function spawn() {
+      if (!dotsG) return;
+      const atk = Math.random() < P_ATTACK;
+      const out = pick(atk ? OUT_ATTACK : OUT_NORMAL);
+      const el = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      el.setAttribute('r', '4.2');
+      el.setAttribute('fill', atk ? '#9B2C2C' : '#A39A8A');
+      dotsG.appendChild(el);
+      dots.push({ el, atk, out, pts: PATHS[out], L: lens(PATHS[out]), seg: 0, t: 0, done: {} });
+      counts.sent++;
+      counts.off++;
+    }
+
+    function passed(d: Dot, idx: number) {
+      if (d.done[idx]) return;
+      d.done[idx] = true;
+      if (idx === 3 && d.out !== 'a') counts.flag++;
+      if (idx === 4 && d.out === 'n') counts.named++;
+      if (idx === 5 && d.out === 'n') counts.fc++;
+      if (idx === DROP_INDEX[d.out]) {
+        counts[d.out]++;
+        counts.out++;
+        if ((d.atk && d.out !== 'n' && d.out !== 'u') || (!d.atk && (d.out === 'n' || d.out === 'u'))) {
+          counts['m' + d.out]++;
+        }
+      }
+    }
+
+    const els: Record<string, Element | null> = {};
+    ['c_src', 'c_off', 'c_a', 'c_b', 'c_c', 'c_out', 'n_a', 'n_v', 'n_u', 'n_n', 'm_a', 'm_v', 'm_u', 'm_n'].forEach((r) => {
+      els[r] = root.querySelector(`[data-role="${r}"]`);
+    });
+    const txt = (role: string, val: string) => {
+      const el = els[role];
+      if (el) el.textContent = val;
+    };
+
+    function render() {
+      txt('c_src', counts.sent.toLocaleString() + ' sent');
+      txt('c_off', 'offset ' + counts.off.toLocaleString());
+      txt('c_a', counts.flag.toLocaleString() + ' flagged');
+      txt('c_b', counts.named.toLocaleString() + ' named');
+      txt('c_c', counts.fc.toLocaleString() + ' forecasts');
+      txt('c_out', counts.out.toLocaleString() + ' published');
+      for (const k of ['a', 'v', 'u', 'n']) txt('n_' + k, counts[k].toLocaleString());
+      txt('m_a', counts.ma ? counts.ma + ' missed attacks' : '');
+      txt('m_v', counts.mv ? counts.mv + ' were attacks' : '');
+      txt('m_u', counts.mu ? counts.mu + ' were normal' : '');
+      txt('m_n', counts.mn ? counts.mn + ' false alarms' : '');
+    }
+
+    let running = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let visible = true;
+    let last = 0;
+    let acc2 = 0;
+    const SPEED = 230;
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          visible = entries[0]?.isIntersecting ?? true;
+          if (!visible) last = 0;
+        },
+        { threshold: 0.01 },
+      );
+      io.observe(root);
+    }
+
+    function step(ts: number) {
+      const dt = last ? Math.min((ts - last) / 1000, 0.05) : 0;
+      last = ts;
+      if (running && visible) {
+        acc2 += dt;
+        while (acc2 > 0.16) {
+          acc2 -= 0.16;
+          if (dots.length < 140) spawn();
+        }
+        for (let i = dots.length - 1; i >= 0; i--) {
+          const d = dots[i];
+          let move = SPEED * dt;
+          while (move > 0 && d.seg < d.L.length) {
+            const rem = d.L[d.seg] * (1 - d.t);
+            if (move >= rem) {
+              move -= rem;
+              d.seg++;
+              d.t = 0;
+              passed(d, d.seg);
+            } else {
+              d.t += move / d.L[d.seg];
+              move = 0;
+            }
+          }
+          if (d.seg >= d.L.length) {
+            d.el.remove();
+            dots.splice(i, 1);
+            continue;
+          }
+          const a = d.pts[d.seg];
+          const b = d.pts[d.seg + 1];
+          d.el.setAttribute('cx', String(a[0] + (b[0] - a[0]) * d.t));
+          d.el.setAttribute('cy', String(a[1] + (b[1] - a[1]) * d.t));
+        }
+        render();
+      }
+      requestAnimationFrame(step);
+    }
+
+    const pp = root.querySelector<HTMLButtonElement>('[data-role="pp"]');
+    const rs = root.querySelector<HTMLButtonElement>('[data-role="rs"]');
+    function setBtn() {
+      if (!pp) return;
+      pp.textContent = running ? 'Pause' : 'Play';
+      pp.setAttribute('aria-pressed', String(!running));
+    }
+    if (pp) {
+      pp.addEventListener('click', () => {
+        running = !running;
+        last = 0;
+        setBtn();
+      });
+    }
+    if (rs) {
+      rs.addEventListener('click', () => {
+        for (const k in counts) counts[k] = 0;
+        render();
+      });
+    }
+
+    setBtn();
+    render();
+    requestAnimationFrame(step);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-intrusion-diag]').forEach(initDiagram);
+</script>
+
+<style>
+  .idiag {
+    --diag-paper: #F5F0E6;
+    --diag-sheet: #FBF8F1;
+    --diag-ink: #1F1D1A;
+    --diag-muted: #6A6357;
+    --diag-rule: #D9D0BE;
+    --diag-blue: #23466B;
+    --diag-red: #9B2C2C;
+    --diag-norm: #A39A8A;
+
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--diag-paper);
+    color: var(--diag-ink);
+    font-family: Georgia, var(--serif), serif;
+    padding: 0.75rem 0.9rem;
+  }
+
+  .idiag--compact {
+    padding: 0.45rem 0.55rem 0.35rem;
+    justify-content: space-between;
+  }
+
+  .diag-bar {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    margin: 0 0 8px 0;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--diag-muted);
+    flex-wrap: wrap;
+  }
+
+  .diag-bar--compact {
+    margin: 0 0 4px 0;
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+
+  .diag-bar button {
+    font-family: inherit;
+    font-size: 0.85rem;
+    background: var(--diag-blue);
+    color: #FBF8F1;
+    border: 0;
+    border-radius: 3px;
+    padding: 4px 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .diag-bar button:hover {
+    background: #1A3652;
+  }
+
+  .diag-svg-wrap {
+    background: var(--diag-sheet);
+    border: 1px solid var(--diag-rule);
+    border-radius: 4px;
+    padding: 8px 4px 4px;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .idiag--compact .diag-svg-wrap {
+    padding: 4px 2px 2px;
+    overflow: hidden;
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+  }
+
+  .diag-svg-wrap svg {
+    width: 100%;
+    min-width: 560px;
+    height: auto;
+    display: block;
+  }
+
+  .idiag--compact .diag-svg-wrap svg {
+    min-width: 0;
+    max-height: 100%;
+  }
+
+  .dnode rect {
+    fill: var(--diag-sheet);
+    stroke: var(--diag-ink);
+    stroke-width: 1.2;
+  }
+
+  .idiag[data-interactive='true'] .dnode rect {
+    cursor: pointer;
+  }
+
+  .idiag[data-interactive='true'] .dnode:hover rect,
+  .idiag[data-interactive='true'] .dnode.on rect {
+    stroke: var(--diag-blue);
+    stroke-width: 2.4;
+  }
+
+  .dnode--ghost rect,
+  .idiag[data-interactive='true'] .dnode--ghost rect,
+  .idiag[data-interactive='true'] .dnode--ghost:hover rect,
+  .idiag[data-interactive='true'] .dnode--ghost.on rect {
+    fill: transparent;
+    stroke: transparent;
+  }
+
+  .dt {
+    font-size: 20px;
+    font-weight: 600;
+    fill: var(--diag-ink);
+    pointer-events: none;
+  }
+
+  .ds {
+    font-size: 14px;
+    fill: var(--diag-muted);
+    pointer-events: none;
+  }
+
+  .dc {
+    font-size: 14px;
+    fill: var(--diag-blue);
+    font-weight: 600;
+    pointer-events: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dlab {
+    font-size: 14px;
+    fill: var(--diag-ink);
+    text-anchor: middle;
+  }
+
+  .dcnt {
+    font-size: 17px;
+    fill: var(--diag-blue);
+    font-weight: 600;
+    text-anchor: middle;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dbox {
+    fill: none;
+    stroke: var(--diag-ink);
+    stroke-dasharray: 5 4;
+    stroke-width: 1;
+  }
+
+  .dboxlab {
+    font-size: 13px;
+    fill: var(--diag-muted);
+    font-style: italic;
+  }
+
+  .dedge {
+    stroke: var(--diag-ink);
+    stroke-width: 1.2;
+    fill: none;
+  }
+
+  .ddrop {
+    stroke: var(--diag-rule);
+    stroke-width: 1.4;
+    stroke-dasharray: 3 3;
+    fill: none;
+  }
+
+  .dlog {
+    fill: var(--diag-sheet);
+    stroke: var(--diag-ink);
+    stroke-width: 1.2;
+  }
+
+  :global(.dseg) {
+    stroke: var(--diag-rule);
+    stroke-width: 1;
+  }
+
+  .dpanel {
+    border-left: 3px solid var(--diag-blue);
+    background: var(--diag-sheet);
+    padding: 10px 14px;
+    margin: 8px 0 0;
+    min-height: 54px;
+    font-size: 0.94rem;
+    line-height: 1.5;
+    color: var(--diag-ink);
+  }
+
+  .dpanel :global(b) {
+    font-weight: 600;
+  }
+</style>

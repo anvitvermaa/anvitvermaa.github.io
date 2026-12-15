@@ -134,7 +134,7 @@ export type Work = {
   github?: string | null;
   external?: string | null;
   cover?: string | null;
-  art?: 'sdid' | 'graph' | null;
+  art?: 'sdid' | 'graph' | 'intrusion' | null;
   meta?: Metric[] | null;
   intro?: Point | null;
   paragraph?: string | null;
@@ -152,7 +152,7 @@ export const works: Work[] = [
     github: 'https://github.com/anvitvermaa/Network-Intrusion-Forecasting',
     external: null,
     cover: null,
-    art: 'graph',
+    art: 'intrusion',
     meta: [
       { k: 'Throughput', v: '39K messages/s via Kafka' },
       { k: 'Audit', v: '11 published papers reviewed' },
@@ -192,38 +192,41 @@ export const works: Work[] = [
     year: '2024',
     title: 'GitHub Repo Analyst AI',
     kind: 'Agentic AI · RAG',
-    blurb: 'Autonomous LangGraph agents that analyze any codebase and run security audits inside a Windows XP desktop.',
+    blurb: 'A Windows XP-themed workspace with four tools for any repo: codebase Q&A, GitHub repo search, README generation, and security scanning.',
     tech: ['LangGraph', 'LLaMA 3', 'ChromaDB', 'React (Vite)', 'Framer Motion'],
     github: 'https://github.com/anvitvermaa/Repo_Analyst_AI',
     external: 'https://anvitvermaa.github.io/Repo_Analyst_AI/',
     cover: '/works/repo-analyst.png',
     meta: [
-      { k: 'Agents', v: 'LLaMA 3 · LangGraph' },
-      { k: 'Retrieval', v: 'ChromaDB RAG' },
-      { k: 'Audit', v: '3-stage SAST & deps' },
+      { k: 'Tools', v: '4 apps in XP UI' },
+      { k: 'RAG & LLM', v: 'LLaMA 3 · ChromaDB' },
+      { k: 'Security', v: 'Gitleaks + Bandit' },
     ],
-    paragraph:
-      'Built a <strong>LangGraph orchestration layer</strong> with <strong>LLaMA 3 agents</strong> and a <strong>ChromaDB RAG pipeline</strong>, enabling conversational codebase analysis, repository discovery, and automated README generation. Wrapped it in a React frontend with a Windows XP-themed desktop that runs <strong>three-stage security audits (SAST & dependencies)</strong> inside the OS simulation.',
+    bullets: [
+      { lead: 'AI Code Analyst (RAG):', text: 'Clones a repository, chunks the source files with file headers, indexes them in <strong>ChromaDB</strong> using <code>nomic-embed-text</code>, and answers questions about the codebase via <strong>LLaMA 3</strong>.' },
+      { lead: 'Security Auditor:', text: 'Runs a <strong>LangGraph</strong> workflow using <strong>Gitleaks</strong> to catch hardcoded secrets and <strong>Bandit</strong> to scan Python code, then summarizes findings and risk score with LLaMA 3.' },
+      { lead: 'Readme Generator & Repo Pathfinder:', text: 'Generates structured <strong>README.md</strong> files directly from the indexed repo, and searches GitHub repositories while fetching each repo\'s language stack in parallel.' },
+    ],
   },
   {
     no: '04',
     year: '2024',
     title: 'Tastelytics',
     kind: 'Full-Stack · Serverless Cloud',
-    blurb: 'A serverless music-analytics platform with a Windows 95 / Frutiger Aero interface and a virtual CD-burner playlist builder.',
-    tech: ['React', 'Vite', 'Python', 'AWS CloudFront', 'Spotify API', 'GitHub Actions'],
+    blurb: 'A serverless music platform where users rate and review tracks, artists, and albums, explore discographies, and build playlists with a virtual CD burner.',
+    tech: ['React', 'Vite', 'Python', 'AWS Lambda', 'DynamoDB', 'CloudFront', 'Spotify API'],
     github: 'https://github.com/anvitvermaa/Tastelytics',
     external: null,
     cover: '/works/tastelytics.png',
     meta: [
-      { k: 'Auth', v: 'Spotify PKCE OAuth 2.0' },
-      { k: 'Delivery', v: 'Global low-latency · AWS CloudFront' },
-      { k: 'Pipeline', v: 'GitHub Actions CI/CD' },
+      { k: 'Auth', v: 'AWS Cognito · Spotify OAuth' },
+      { k: 'Backend', v: 'Lambda · API Gateway · DynamoDB' },
+      { k: 'Hosting', v: 'S3 + CloudFront · CDK' },
     ],
     bullets: [
-      'Built a <strong>serverless music analytics platform</strong> on AWS CloudFront with a Python backend, with zero-downtime deployments via a <strong>GitHub Actions CI/CD</strong> pipeline.',
-      "Used <strong>Spotify's PKCE OAuth 2.0 flow</strong> for secure, backend-less authentication and built interactive analytics showing top artists, tracks, and algorithmic recommendations across multiple time ranges.",
-      'Designed a custom <strong>Windows 95 / Frutiger Aero</strong> UI with a virtual CD Burner playlist builder and retro pixel-art micro-interactions.',
+      'Built <strong>serverless on AWS</strong> with React/Vite hosted on <strong>S3 + CloudFront</strong>, a Python <strong>AWS Lambda</strong> API behind API Gateway, <strong>DynamoDB</strong> tables, and infrastructure managed via <strong>AWS CDK</strong>.',
+      'Users connect Spotify to <strong>rate and review tracks, artists, and albums</strong>, browse artist discographies and album pages, and get recommendations seeded from their saved reviews and playlists.',
+      'Includes listening taste analysis (top artists, tracks, and genres across time ranges) and a <strong>Windows 95 / Frutiger Aero</strong> UI with a <strong>MixTape CD Burner</strong> and virtual CD player to queue tracks into playlists.',
     ],
   },
   {
@@ -236,7 +239,7 @@ export const works: Work[] = [
     github: 'https://github.com/anvitvermaa/Multi-Agent-Telecom-Optimizer',
     external: null,
     cover: null,
-    art: 'graph',
+    art: 'intrusion',
     meta: [
       { k: 'Control', v: 'LangGraph multi-agent' },
       { k: 'Models', v: 'Llama 3 via Ollama' },
