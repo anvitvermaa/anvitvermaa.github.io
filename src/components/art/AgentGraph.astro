@@ -1,37 +1,96 @@
 ---
-// Generative plate for the Multi-Agent Telecom Optimizer — a LangGraph
-// orchestration motif: supervisor + creative/reviewer LLMs with a
-// reflection loop, wired to memory and MLflow. Decorative line-art.
+// Architecture plate for Multi-Agent Telecom Optimizer — matches the real
+// LangGraph state machine in main.py + MySQL Text-to-SQL & Chroma RAG flow:
+// User Query -> ValidateCustomer -> (invalid -> END | valid -> ResolveIssue)
+// -> MySQL Outages + Chroma RAG (500+ docs) -> Llama 3 (Ollama) -> Reply / ETA.
 ---
 <div class="art art--graph" data-art>
-  <svg viewBox="63 42 515 322" role="img" aria-label="Multi-agent orchestration graph">
+  <svg viewBox="20 20 600 375" role="img" aria-label="Multi-Agent Telecom Optimizer LangGraph flow">
     <defs>
-      <marker id="ah" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
+      <marker id="ag-ah" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
         <path d="M0,0 L6,3 L0,6 z" class="ah" />
       </marker>
-      <marker id="aha" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
+      <marker id="ag-aha" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
         <path d="M0,0 L6,3 L0,6 z" class="aha" />
       </marker>
     </defs>
 
-    <!-- edges -->
-    <line class="edge draw" x1="306" y1="86" x2="164" y2="194" marker-end="url(#ah)" />
-    <line class="edge draw" x1="334" y1="86" x2="476" y2="194" marker-end="url(#ah)" />
-    <line class="edge draw" x1="168" y1="205" x2="472" y2="205" marker-end="url(#ah)" />
-    <path class="edge edge--loop draw" d="M474,214 Q320,272 168,216" marker-end="url(#aha)" />
-    <line class="edge draw" x1="152" y1="218" x2="206" y2="316" marker-end="url(#ah)" />
-    <line class="edge draw" x1="488" y1="218" x2="436" y2="316" marker-end="url(#ah)" />
+    <!-- top row: Query -> ValidateCustomer -> ResolveIssue -->
+    <line class="edge draw" x1="97" y1="90" x2="215" y2="90" marker-end="url(#ag-ah)" />
+    <line class="edge draw" x1="255" y1="90" x2="415" y2="90" marker-end="url(#ag-aha)" />
+
+    <!-- conditional reject path: ValidateCustomer -> END -->
+    <path class="edge edge--dash draw" d="M227,104 L145,196" marker-end="url(#ag-ah)" />
+
+    <!-- ResolveIssue -> MySQL Outages & Chroma RAG -->
+    <line class="edge draw" x1="425" y1="104" x2="363" y2="193" marker-end="url(#ag-ah)" />
+    <line class="edge draw" x1="445" y1="104" x2="525" y2="193" marker-end="url(#ag-ah)" />
+
+    <!-- MySQL Outages & Chroma RAG -> Llama 3 (Ollama) -->
+    <line class="edge draw" x1="365" y1="220" x2="425" y2="300" marker-end="url(#ag-aha)" />
+    <line class="edge draw" x1="525" y1="220" x2="445" y2="300" marker-end="url(#ag-aha)" />
+
+    <!-- Llama 3 -> Reply / ETA & LangSmith -->
+    <line class="edge edge--accent draw" x1="421" y1="315" x2="276" y2="315" marker-end="url(#ag-aha)" />
+    <line class="edge edge--dash draw" x1="450" y1="315" x2="545" y2="315" marker-end="url(#ag-ah)" />
 
     <!-- edge labels -->
-    <text class="elbl" x="320" y="199" text-anchor="middle">generate</text>
-    <text class="elbl elbl--a" x="320" y="266" text-anchor="middle">reflect ↺</text>
+    <text class="elbl" x="156" y="80" text-anchor="middle">extract</text>
+    <text class="elbl elbl--a" x="335" y="80" text-anchor="middle">valid subscriber ✓</text>
+    <text class="elbl" x="172" y="148" text-anchor="end">invalid ✗</text>
+    <text class="elbl" x="378" y="148" text-anchor="end">Text-to-SQL</text>
+    <text class="elbl" x="498" y="148" text-anchor="start">500+ docs</text>
+    <text class="elbl elbl--a" x="348" y="305" text-anchor="middle">support reply</text>
+    <text class="elbl" x="498" y="305" text-anchor="middle">trace</text>
 
     <!-- nodes -->
-    <g class="node node--hub"><circle cx="320" cy="72" r="6" /><circle class="ring" cx="320" cy="72" r="12" /><text x="320" y="52" text-anchor="middle">Supervisor</text></g>
-    <g class="node"><circle cx="150" cy="205" r="6" /><text x="150" y="188" text-anchor="middle">Creative LLM</text></g>
-    <g class="node"><circle cx="490" cy="205" r="6" /><text x="490" y="188" text-anchor="middle">Reviewer LLM</text></g>
-    <g class="node"><circle cx="215" cy="330" r="6" /><text x="215" y="356" text-anchor="middle">Memory · ChromaDB</text></g>
-    <g class="node"><circle cx="430" cy="330" r="6" /><text x="430" y="356" text-anchor="middle">MLflow</text></g>
+    <g class="node">
+      <circle cx="85" cy="90" r="6" />
+      <text x="85" y="65" text-anchor="middle">User Query</text>
+    </g>
+
+    <g class="node node--hub">
+      <circle cx="235" cy="90" r="6" />
+      <circle class="ring" cx="235" cy="90" r="12" />
+      <text x="235" y="62" text-anchor="middle">ValidateCustomer</text>
+    </g>
+
+    <g class="node">
+      <circle cx="137" cy="208" r="5" />
+      <text x="137" y="232" text-anchor="middle">END · Not Found</text>
+    </g>
+
+    <g class="node node--hub">
+      <circle cx="435" cy="90" r="6" />
+      <circle class="ring" cx="435" cy="90" r="12" />
+      <text x="435" y="62" text-anchor="middle">ResolveIssue</text>
+    </g>
+
+    <g class="node">
+      <circle cx="355" cy="208" r="6" />
+      <text x="342" y="212" text-anchor="end">MySQL · Outages</text>
+    </g>
+
+    <g class="node">
+      <circle cx="535" cy="208" r="6" />
+      <text x="535" y="232" text-anchor="middle">Chroma · RAG</text>
+    </g>
+
+    <g class="node node--hub">
+      <circle cx="435" cy="315" r="6" />
+      <circle class="ring" cx="435" cy="315" r="12" />
+      <text x="435" y="344" text-anchor="middle">Llama 3 · Ollama</text>
+    </g>
+
+    <g class="node">
+      <circle cx="262" cy="315" r="6" />
+      <text x="262" y="344" text-anchor="middle">ETA / Dispatch</text>
+    </g>
+
+    <g class="node">
+      <circle cx="558" cy="315" r="5" />
+      <text x="558" y="344" text-anchor="middle">LangSmith</text>
+    </g>
   </svg>
 </div>
 
@@ -39,16 +98,17 @@
   .art--graph { display: block; height: 100%; }
   .art--graph svg { width: 100%; height: 100%; display: block; }
   .art--graph .edge { fill: none; stroke: var(--ink-40); stroke-width: 1.4; }
-  .art--graph .edge--loop { stroke: var(--accent); stroke-width: 1.8; stroke-dasharray: 4 4; }
+  .art--graph .edge--accent { stroke: var(--accent); stroke-width: 1.8; }
+  .art--graph .edge--dash { stroke: var(--ink-40); stroke-width: 1.3; stroke-dasharray: 4 4; }
   .art--graph .ah { fill: var(--ink-40); }
   .art--graph .aha { fill: var(--accent); }
   .art--graph .node circle { fill: var(--ink); }
   .art--graph .node--hub circle { fill: var(--accent); }
   .art--graph .node .ring { fill: none; stroke: var(--accent); stroke-width: 1; opacity: 0.5; }
-  .art--graph .node text { font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; fill: var(--ink-60); text-transform: uppercase; }
-  .art--graph .elbl { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; fill: var(--ink-40); text-transform: uppercase; }
+  .art--graph .node text { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.04em; fill: var(--ink-60); text-transform: uppercase; }
+  .art--graph .elbl { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.1em; fill: var(--ink-40); text-transform: uppercase; }
   .art--graph .elbl--a { fill: var(--accent); }
   .art--graph .draw { stroke-dasharray: 400; stroke-dashoffset: 400; }
-  .art--graph .edge--loop.draw { stroke-dasharray: 4 4; stroke-dashoffset: 0; }
+  .art--graph .edge--dash.draw { stroke-dasharray: 4 4; stroke-dashoffset: 0; }
   html:not(.js) .art--graph .draw { stroke-dashoffset: 0; }
 </style>
